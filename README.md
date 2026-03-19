@@ -1,5 +1,7 @@
 # dioxus-react-example
 
+> **DEPRECATED** — This repository is moving to [dx-react/example](https://github.com/dx-react/example). This repo will be archived once the migration is complete.
+
 Complete working example demonstrating **React + TypeScript** running inside a **Dioxus desktop** webview with bidirectional IPC communication.
 
 ## What This Demonstrates
