@@ -97,3 +97,9 @@ Production - serve a full-stack production build
 Happy bunning! 🐇
 
 
+Install @deckyfx/dioxus-react-bridge
+ cd react-app
+ bun add @deckyfx/dioxus-react-bridge
+
+import { IPCReady, RustIPCProvider, useRustIPC, useRustEventListener } from "@deckyfx/dioxus-react-bridge";
+import "@deckyfx/dioxus-react-bridge/global"; // for window.dioxusBridge types

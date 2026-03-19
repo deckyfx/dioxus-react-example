@@ -694,7 +694,7 @@ checksum = "d7a1e2f27636f116493b8b860f5546edb47c8d8f8ea73e1d2a20be88e28d1fea"
 
 [[package]]
 name = "deckyfx-dioxus-ipc-bridge"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "deckyfx-dioxus-ipc-bridge-macros",
@@ -711,7 +711,7 @@ dependencies = [
 
 [[package]]
 name = "deckyfx-dioxus-ipc-bridge-macros"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -720,7 +720,7 @@ dependencies = [
 
 [[package]]
 name = "deckyfx-dioxus-react-integration"
-version = "0.1.0"
+version = "0.2.1"
 dependencies = [
  "deckyfx-dioxus-ipc-bridge",
  "dioxus",

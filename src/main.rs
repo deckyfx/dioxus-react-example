@@ -5,8 +5,8 @@ use serde_json::json;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::time::Duration;
 
-/// React bundle asset — built from react-app/ via `bun run build`
-const REACT_BUNDLE: Asset = asset!("/assets/react/bundle.js");
+/// React build output folder — symlinked from react-app/dist
+const REACT_DIR: Asset = asset!("/assets/react");
 
 /// Global counter state (atomic for thread safety)
 static COUNTER: AtomicI32 = AtomicI32::new(0);
@@ -59,17 +59,17 @@ fn App() -> Element {
         });
     });
 
-    // 4. Generate bridge script and render
-    let bridge_script = bridge.generate_script();
+    // 4. Parse the React build manifest (embedded at compile time)
+    let manifest = ReactManifest::from_json(
+        include_str!("../assets/react/metadata.json")
+    ).expect("invalid metadata.json");
 
+    // 5. Render the React app with IPC bridge
     rsx! {
-        // Inject IPC bridge script BEFORE React loads
-        script { dangerous_inner_html: "{bridge_script}" }
-
-        // Mount React app
-        ReactContainer {
-            bundle: REACT_BUNDLE,
-            mount_id: "react-root".to_string()
+        ReactApp {
+            dir: REACT_DIR,
+            manifest: manifest,
+            bridge: bridge,
         }
     }
 }

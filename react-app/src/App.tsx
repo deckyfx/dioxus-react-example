@@ -22,11 +22,11 @@ export function App() {
       </div>
       <Card>
         <CardHeader className="gap-4">
-          <CardTitle className="text-3xl font-bold">Bun + React</CardTitle>
+          <CardTitle className="text-3xl font-bold">Dioxus + React</CardTitle>
           <CardDescription>
-            Edit <code className="rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono">src/App.tsx</code> and save to
-            test HMR
+            React app running inside Dioxus desktop webview via <code className="rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono">dioxus-react-integration</code>
           </CardDescription>
+          <p className="text-sm text-green-600 font-semibold">If you can see this, the bridge is working!</p>
         </CardHeader>
         <CardContent>
           <APITester />
