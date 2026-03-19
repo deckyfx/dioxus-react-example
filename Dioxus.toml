@@ -1,0 +1,10 @@
+[application]
+name = "dioxus-react-example"
+default_platform = "desktop"
+asset_dir = "assets"
+
+[web.app]
+title = "Dioxus React Example"
+
+[desktop]
+enable_file_drop = true
