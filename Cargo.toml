@@ -7,9 +7,9 @@ description = "Example app demonstrating dioxus-react integration with IPC bridg
 
 [dependencies]
 dioxus = { version = "0.7.1", features = [] }
-deckyfx-dioxus-ipc-bridge = { path = "../dioxus-ipc-bridge" }
-deckyfx-dioxus-ipc-bridge-macros = { path = "../dioxus-ipc-bridge-macros" }
-deckyfx-dioxus-react-integration = { path = "../dioxus-react-integration" }
+deckyfx-dioxus-ipc-bridge = "0.2.0"
+deckyfx-dioxus-ipc-bridge-macros = "0.2.0"
+deckyfx-dioxus-react-integration = "0.2.1"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 

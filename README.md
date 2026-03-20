@@ -6,6 +6,8 @@
 
 Complete working example demonstrating **React + TypeScript** running inside a **Dioxus** webview with bidirectional IPC communication. Works on **desktop**, **web (WASM)**, and **Android**.
 
+![Desktop Screenshot](showcase/bun-stack-desktop.png)
+
 ## What This Demonstrates
 
 - **React frontend** with Tailwind CSS and shadcn/ui components
@@ -36,6 +38,26 @@ dioxus-react-example/
         ├── frontend.tsx      # React entry (mounts to #root)
         ├── App.tsx           # Main app component
         └── components/ui/    # shadcn/ui components
+```
+
+## Dependencies
+
+**Rust** (`Cargo.toml`):
+
+```toml
+[dependencies]
+dioxus = "0.7"
+deckyfx-dioxus-ipc-bridge = "0.2.0"
+deckyfx-dioxus-ipc-bridge-macros = "0.2.0"
+deckyfx-dioxus-react-integration = "0.2.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+```
+
+**React** (`react-app/package.json`):
+
+```bash
+bun add @deckyfx/dioxus-react-bridge
 ```
 
 ## Prerequisites
