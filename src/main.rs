@@ -8,6 +8,16 @@ use std::time::Duration;
 /// React build output folder — symlinked from react-app/dist
 const REACT_DIR: Asset = asset!("/assets/react");
 
+/// Platform-agnostic timestamp helper
+/// Desktop: chrono, WASM: js_sys::Date
+fn get_timestamp() -> String {
+    #[cfg(not(target_arch = "wasm32"))]
+    { chrono::Utc::now().to_rfc3339() }
+
+    #[cfg(target_arch = "wasm32")]
+    { js_sys::Date::new_0().to_iso_string().as_string().unwrap_or_default() }
+}
+
 /// Global counter state (atomic for thread safety)
 static COUNTER: AtomicI32 = AtomicI32::new(0);
 
@@ -40,9 +50,10 @@ fn App() -> Element {
         // Start the IPC router message loop
         router.read().start();
 
-        // Emit periodic heartbeat events to React
+        // Desktop: Use tokio::time::sleep
+        #[cfg(not(target_arch = "wasm32"))]
         spawn(async move {
-            let mut count: u64 = 0;
+            let mut count = 0u32;
             loop {
                 tokio::time::sleep(Duration::from_secs(2)).await;
                 count += 1;
@@ -50,13 +61,36 @@ fn App() -> Element {
                 deckyfx_dioxus_ipc_bridge::bridge::emit(
                     "rust:heartbeat",
                     json!({
-                        "timestamp": chrono::Utc::now().to_rfc3339(),
+                        "timestamp": get_timestamp(),
                         "message": format!("Heartbeat #{}", count),
                         "count": count
                     }),
                 );
             }
         });
+
+        // Web: Use gloo_timers + js_sys for timestamp
+        #[cfg(target_arch = "wasm32")]
+        {
+            use gloo_timers::future::TimeoutFuture;
+
+            spawn(async move {
+                let mut count = 0u32;
+                loop {
+                    TimeoutFuture::new(2000).await;
+                    count += 1;
+
+                    deckyfx_dioxus_ipc_bridge::bridge::emit(
+                        "rust:heartbeat",
+                        json!({
+                            "timestamp": get_timestamp(),
+                            "message": format!("Heartbeat #{}", count),
+                            "count": count
+                        }),
+                    );
+                }
+            });
+        }
     });
 
     // 4. Parse the React build manifest (embedded at compile time)
@@ -81,7 +115,6 @@ struct PingHandler;
 
 impl RouteHandler for PingHandler {
     fn handle(&self, req: &EnrichedRequest) -> Result<IpcResponse, IpcError> {
-        let timestamp = chrono::Utc::now().to_rfc3339();
         let client_time = req
             .body
             .as_ref()
@@ -93,7 +126,7 @@ impl RouteHandler for PingHandler {
 
         Ok(IpcResponse::ok(json!({
             "message": "pong",
-            "server_timestamp": timestamp,
+            "server_timestamp": get_timestamp(),
             "client_timestamp": client_time
         })))
     }

@@ -1,5 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { APITester } from "./APITester";
+import { PingTest } from "./tests/PingTest";
+import { GreetingTest } from "./tests/GreetingTest";
+import { EchoTest } from "./tests/EchoTest";
+import { CounterTest } from "./tests/CounterTest";
+import { HeartbeatMonitor } from "./tests/HeartbeatMonitor";
 import "./index.css";
 
 import logo from "./logo.svg";
@@ -7,31 +11,36 @@ import reactLogo from "./react.svg";
 
 export function App() {
   return (
-    <div className="container mx-auto p-8 text-center relative z-10">
+    <div className="container mx-auto p-8 relative z-10 max-w-3xl">
       <div className="flex justify-center items-center gap-8 mb-8">
         <img
           src={logo}
           alt="Bun Logo"
-          className="h-36 p-6 transition-all duration-300 hover:drop-shadow-[0_0_2em_#646cffaa] scale-120"
+          className="h-24 p-4 transition-all duration-300 hover:drop-shadow-[0_0_2em_#646cffaa] scale-120"
         />
         <img
           src={reactLogo}
           alt="React Logo"
-          className="h-36 p-6 transition-all duration-300 hover:drop-shadow-[0_0_2em_#61dafbaa] [animation:spin_20s_linear_infinite]"
+          className="h-24 p-4 transition-all duration-300 hover:drop-shadow-[0_0_2em_#61dafbaa] [animation:spin_20s_linear_infinite]"
         />
       </div>
-      <Card>
-        <CardHeader className="gap-4">
-          <CardTitle className="text-3xl font-bold">Dioxus + React</CardTitle>
+
+      <Card className="mb-6">
+        <CardHeader className="gap-2 text-center">
+          <CardTitle className="text-2xl font-bold">Dioxus + React IPC Bridge</CardTitle>
           <CardDescription>
-            React app running inside Dioxus desktop webview via <code className="rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono">dioxus-react-integration</code>
+            Testing all IPC features: request/response, path params, events, streaming
           </CardDescription>
-          <p className="text-sm text-green-600 font-semibold">If you can see this, the bridge is working!</p>
         </CardHeader>
-        <CardContent>
-          <APITester />
-        </CardContent>
       </Card>
+
+      <div className="flex flex-col gap-4">
+        <PingTest />
+        <GreetingTest />
+        <EchoTest />
+        <CounterTest />
+        <HeartbeatMonitor />
+      </div>
     </div>
   );
 }

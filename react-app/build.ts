@@ -133,10 +133,38 @@ console.log(
   `📄 Found ${entrypoints.length} HTML ${entrypoints.length === 1 ? "file" : "files"} to process\n`,
 );
 
+// Fix dual React instance issue with file:-linked packages.
+// The bridge has react in its own node_modules (for type-checking).
+// Bun resolves the bridge's `import "react"` to THAT copy instead of ours,
+// causing the classic dual-instance crash. This plugin forces ALL react
+// imports to resolve to our local copy regardless of where the importer is.
+const ourReact = path.resolve("node_modules/react");
+const ourReactDom = path.resolve("node_modules/react-dom");
+
+const dedupeReactPlugin: Bun.BunPlugin = {
+  name: "dedupe-react",
+  setup(build) {
+    // Intercept bare "react" and "react-dom" specifiers from ANY file
+    build.onResolve({ filter: /^react(-dom)?($|\/)/ }, (args) => {
+      const isReactDom = args.path === "react-dom" || args.path.startsWith("react-dom/");
+      const pkgDir = isReactDom ? ourReactDom : ourReact;
+
+      if (args.path === "react" || args.path === "react-dom") {
+        return { path: path.join(pkgDir, "index.js") };
+      }
+      // Subpath like "react/jsx-runtime" or "react-dom/client"
+      const sub = isReactDom
+        ? args.path.slice("react-dom/".length)
+        : args.path.slice("react/".length);
+      return { path: path.join(pkgDir, `${sub}.js`) };
+    });
+  },
+};
+
 const result = await Bun.build({
   entrypoints,
   outdir,
-  plugins: [plugin],
+  plugins: [dedupeReactPlugin, plugin],
   target: "browser",
   sourcemap: "linked",
   splitting: false,

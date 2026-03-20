@@ -1206,6 +1206,8 @@ dependencies = [
  "deckyfx-dioxus-ipc-bridge-macros",
  "deckyfx-dioxus-react-integration",
  "dioxus",
+ "gloo-timers",
+ "js-sys",
  "serde",
  "serde_json",
  "tokio",

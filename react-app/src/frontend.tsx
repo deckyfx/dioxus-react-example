@@ -1,26 +1,30 @@
 /**
- * This file is the entry point for the React app, it sets up the root
- * element and renders the App component to the DOM.
+ * Entry point for the React app inside Dioxus webview.
  *
- * It is included in `src/index.html`.
+ * Wraps the app with IPCReady (waits for window.dioxusBridge)
+ * and RustIPCProvider (provides useRustIPC context).
  */
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { IPCReady, RustIPCProvider } from "@deckyfx/dioxus-react-bridge";
+import "@deckyfx/dioxus-react-bridge/global";
 import { App } from "./App";
 
 const elem = document.getElementById("root")!;
 const app = (
   <StrictMode>
-    <App />
+    <IPCReady fallback={<div style={{ padding: "2rem", textAlign: "center", color: "#888" }}>Waiting for IPC bridge...</div>}>
+      <RustIPCProvider>
+        <App />
+      </RustIPCProvider>
+    </IPCReady>
   </StrictMode>
 );
 
 if (import.meta.hot) {
-  // With hot module reloading, `import.meta.hot.data` is persisted.
   const root = (import.meta.hot.data.root ??= createRoot(elem));
   root.render(app);
 } else {
-  // The hot module reloading API is not available in production.
   createRoot(elem).render(app);
 }
